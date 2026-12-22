@@ -1,0 +1,30 @@
+bin/
+obj/
+publish/
+build/
+dist/
+node_modules/
+*.db
+*.db-shm
+*.db-wal
+appsettings.Production.json
+.vs/
+*.user
+.vite/
+*.local.txt
+
+# Discord bot token (local only)
+token-disc*
+
+# starter built by client/starter/build.ps1
+client/starter/*.exe
+
+# Game files (Hoplon): never commit
+HMM Reborn Setup*
+HMM_September2017*
+HeavyMetalMachines*
+SITE HMMREBORN/public/game/
+game/mod/assets/shop2017/
+__pycache__/
+.env
+.env.local

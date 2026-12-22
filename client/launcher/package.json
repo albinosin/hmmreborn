@@ -1,0 +1,40 @@
+{
+  "name": "hmmreborn-launcher",
+  "productName": "HMM Reborn",
+  "version": "0.1.2",
+  "description": "Launcher do HMM Reborn: confere e atualiza os arquivos do jogo e abre o jogo.",
+  "main": "src/main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "manifest": "node src/manifest-cli.js"
+  },
+  "build": {
+    "appId": "com.hmmreborn.launcher",
+    "productName": "HMM Reborn",
+    "artifactName": "HmmReborn-Launcher-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "HMM Reborn"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

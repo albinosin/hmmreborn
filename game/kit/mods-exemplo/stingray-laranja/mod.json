@@ -1,0 +1,17 @@
+﻿{
+  // Example cosmetic mod made by the HmmReborn team (tools\mods\make-example.ps1).
+  "name": "Stingray Laranja",
+  "author": "HmmReborn",
+  "version": "1.0",
+  "car": "Stingray",          // car name or number (skins.txt)
+  "skin": "0",                // only the original skin; "any" = every skin
+  "textures": [
+    // the body texture of the original skin (see mods\_dump\Stingray\skin-00-Original\materials.txt)
+    { "match": "TX_doppler_00_body_DIF", "file": "body.png" }
+  ],
+  "sounds": [
+    // every engine event of this car (see mods\_dump\Stingray\sounds.txt); the pitch follows the engine RPM
+    { "match": "event:/Car Engines/", "file": "engine.wav", "volume": 0.7 }
+  ],
+  "enabled": true
+}

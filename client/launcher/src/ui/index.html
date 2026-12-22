@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: http: data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>HMM Reborn</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <img class="brand" src="img/logo.png" alt="HMM Reborn" />
+    <nav class="links">
+      <button data-link="siteUrl">Site</button>
+      <button data-link="siteUrl" data-path="#ranking">Ranking</button>
+      <button data-link="discordUrl" id="discord-link">Discord</button>
+    </nav>
+    <div class="win">
+      <button id="btn-settings" title="Configurações">⚙</button>
+      <button id="btn-min" title="Minimizar">–</button>
+      <button id="btn-close" class="close" title="Fechar">✕</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner" id="banner">
+      <div class="slides" id="slides"></div>
+      <div class="banner-shade"></div>
+      <div class="banner-text">
+        <h1 id="banner-title"></h1>
+        <p id="banner-body"></p>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <div class="notice hidden" id="launcher-update">
+      <span>Tem uma versão nova do launcher (<b id="launcher-new"></b>).</span>
+      <button id="btn-launcher-update">Atualizar agora</button>
+    </div>
+  </main>
+
+  <footer class="bar">
+    <div class="status">
+      <div class="status-line"><span id="status-text">Carregando...</span><span id="status-extra"></span></div>
+      <div class="progress"><div id="progress-fill"></div></div>
+      <div class="status-sub">
+        <span id="online">● – online</span>
+        <span id="game-version"></span>
+        <span id="launcher-version"></span>
+        <button class="link" id="btn-verify">Verificar arquivos</button>
+      </div>
+    </div>
+    <button class="play" id="btn-play" disabled><span id="play-label">CORRER!</span></button>
+  </footer>
+
+  <!-- settings -->
+  <div class="overlay hidden" id="settings">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Configurações</h2>
+        <button id="btn-settings-close" class="x">✕</button>
+      </div>
+      <div class="tab-page" data-page="geral">
+        <label>Pasta do jogo</label>
+        <div class="row"><input id="cfg-gameDir" /><button id="pick-gameDir">Escolher...</button></div>
+        <label>Resolução</label>
+        <div class="row">
+          <select id="cfg-res">
+            <option value="1280x720">1280 × 720</option>
+            <option value="1366x768">1366 × 768</option>
+            <option value="1600x900">1600 × 900</option>
+            <option value="1920x1080">1920 × 1080</option>
+            <option value="2560x1440">2560 × 1440</option>
+            <option value="0x0">A do jogo</option>
+          </select>
+          <label class="check"><input type="checkbox" id="cfg-fullscreen" /> Tela cheia</label>
+        </div>
+        <label class="check"><input type="checkbox" id="cfg-closeOnPlay" /> Fechar o launcher quando o jogo abrir</label>
+      </div>
+
+      <div class="panel-foot">
+        <span class="hint" id="settings-msg"></span>
+        <button class="primary" id="btn-settings-save">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

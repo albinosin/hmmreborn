@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/game/">
+    <Project Path="game/mod/HmmReborn.csproj" />
+    <Project Path="game/patcher/Patcher.csproj" />
+  </Folder>
+  <Folder Name="/server/">
+    <Project Path="server/HmmReborn.Api/HmmReborn.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FakeHmm/FakeHmm.csproj" />
+  </Folder>
+</Solution>

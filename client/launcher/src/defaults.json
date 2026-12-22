@@ -1,0 +1,6 @@
+{
+  "manifestUrl": "http://localhost:5173/jogo/versao.xml",
+  "apiUrl": "http://127.0.0.1:5080",
+  "siteUrl": "http://localhost:5173",
+  "discordUrl": ""
+}
