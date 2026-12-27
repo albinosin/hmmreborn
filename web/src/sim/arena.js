@@ -8,14 +8,14 @@ export const ARENA = {
   // Channel that floods with the tide, crossed by two dry bridges.
   channel: { halfWidth: 13, bridges: [-23, 23], bridgeHalf: 5 },
   boxes: mirror([
-    { x: 24, z: 9, hx: 2.5, hz: 8 },
+    { x: 24, z: 11, hx: 2.5, hz: 8 },
     { x: 38, z: -20, hx: 8, hz: 2.5 },
     { x: 44, z: 21, hx: 3, hz: 5 },
   ]),
   posts: mirror([
     { x: 20, z: -14, r: 2.6 },
     { x: 0, z: 13, r: 2.2 },
-    { x: 33, z: 0, r: 2 },
+    { x: 33, z: -7, r: 2 },
   ]),
   // docks[i] belongs to team i; the other team delivers there.
   docks: [{ x: -55, z: 0, r: 6 }, { x: 55, z: 0, r: 6 }],

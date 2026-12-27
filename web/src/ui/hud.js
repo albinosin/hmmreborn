@@ -1,6 +1,7 @@
 import { RULES } from '../sim/match.js';
 
 const NAMES = ['Coral', 'Violeta'];
+const TOUCH = matchMedia('(pointer: coarse)').matches;
 const TEAM_VARS = ['var(--coral)', 'var(--violet)'];
 
 export function createHud(root, m) {
@@ -11,6 +12,7 @@ export function createHud(root, m) {
     <div class="top">${side(0)}<div class="tide"><i></i><b></b></div>${side(1)}</div>
     <div class="tide-label"></div>
     <div class="skills">${skill('hook', 'Cabo', 'Espaço')}${skill('boost', 'Turbo', 'Shift')}${skill('pulse', 'Inflar', 'E')}</div>
+    <div class="pad"><i></i></div>
     <div class="arrow" hidden>➤</div>
     <div class="big"></div>`;
   const $ = (s) => root.querySelector(s);
@@ -28,6 +30,7 @@ export function createHud(root, m) {
     text($('.tide b'), String(Math.ceil(left)));
     text($('.tide-label'), m.flooded ? 'Maré alta: use as pontes' : 'Maré baixa');
 
+    $('.big').classList.toggle('tap', m.phase === 'end');
     const mine = b.holder === 0;
     bars.hook.classList.toggle('fill', mine);
     bar('hook', mine ? me.charge : 0);
@@ -47,7 +50,7 @@ export function createHud(root, m) {
       countdown: `${Math.ceil(m.phaseTime)}<small>Leve a boia-farol até a doca violeta</small>`,
       play: '',
       goal: `Ponto da equipe ${NAMES[m.scorer]}`,
-      end: `${m.winner === 0 ? 'Vitória!' : 'Derrota'}<small>Aperte Enter para jogar de novo</small>`,
+      end: `${m.winner === 0 ? 'Vitória!' : 'Derrota'}<small>${TOUCH ? 'Toque aqui' : 'Aperte Enter'} para jogar de novo</small>`,
     }[m.phase]);
   };
 }

@@ -23,4 +23,22 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #3f9ea3; }
 .big { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--paper); font-size: clamp(38px, 7vw, 84px); font-weight: 900; line-height: 1; text-shadow: 0 4px 0 var(--ink); }
 .big small { display: block; margin-top: 14px; font-size: 18px; text-shadow: 0 2px 0 var(--ink); }
 .arrow { position: absolute; width: 44px; height: 44px; margin: -22px; display: grid; place-items: center; border-radius: 50%; background: #ffd45c; font-size: 22px; }
+.big.tap { pointer-events: auto; cursor: pointer; }
+.pad { display: none; }
+@media (pointer: coarse) {
+  body { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .pad { display: grid; place-items: center; position: absolute; left: 24px; bottom: 24px; width: 136px; height: 136px; border-radius: 50%; background: rgb(255 247 236 / .45); pointer-events: auto; }
+  .pad i { width: 58px; height: 58px; border-radius: 50%; background: var(--paper); }
+  .skills { left: auto; right: 20px; }
+  .skill { display: grid; place-items: center; min-width: 0; width: 76px; height: 76px; padding: 0; border-radius: 50%; pointer-events: auto; }
+  .skill kbd { display: none; }
+}
+@media (max-width: 480px) {
+  .top { gap: 6px; }
+  .side { padding: 7px 10px; font-size: 13px; }
+  .pip { width: 13px; height: 13px; }
+}
+@media (pointer: coarse) and (max-width: 480px) {
+  .skills { flex-direction: column; }
+}
 [hidden] { display: none !important; }

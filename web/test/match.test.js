@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ARENA } from '../src/sim/arena.js';
 import { CARS } from '../src/cars/index.js';
+import { driveTowards } from '../src/input.js';
 import { createBot } from '../src/sim/bot.js';
 import { DT, NO_INPUT, RULES, createMatch, step } from '../src/sim/match.js';
 
@@ -115,4 +116,15 @@ test('the bot delivers, and the same inputs give the same match', () => {
   const a = play();
   assert.equal(a.score[1], 1);
   assert.equal(JSON.stringify(a), JSON.stringify(play()));
+});
+
+test('the touch pad drives the car towards where the thumb points', () => {
+  for (const [x, z] of [[1, 0], [0, 1], [0, -1]]) {
+    const m = playing();
+    m.buoy.z = -30;
+    m.cars[0].x = -40;
+    for (let i = 0; i < 60; i++) step(m, [input(driveTowards(m.cars[0].yaw, x, z, 1)), NO_INPUT]);
+    const { vx, vz } = m.cars[0];
+    assert.ok((vx * x + vz * z) / Math.hypot(vx, vz) > 0.95, `${x},${z}: ${vx},${vz}`);
+  }
 });
