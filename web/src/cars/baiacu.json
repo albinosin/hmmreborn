@@ -1,0 +1,13 @@
+{
+  "id": "baiacu",
+  "name": "Baiacu",
+  "role": "Interceptador",
+  "radius": 1.7,
+  "mass": 1.2,
+  "engine": { "accel": 34, "reverse": 20, "brake": 48, "topSpeed": 27 },
+  "handling": { "turnRate": 2.9, "grip": 7 },
+  "boost": { "accel": 46, "duration": 0.55, "cooldown": 4 },
+  "tow": { "reach": 6.5, "length": 4.5, "stiffness": 55, "damping": 9, "snap": 14 },
+  "launch": { "min": 16, "max": 42, "chargeTime": 0.9 },
+  "pulse": { "radius": 9, "force": 24, "cooldown": 7 }
+}
