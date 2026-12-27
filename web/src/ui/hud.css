@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #3f9ea3; }
+#view { display: block; width: 100vw; height: 100vh; }
+#hud {
+  --coral: #ff6b4a; --violet: #5b4bdb; --ink: #26323d; --paper: #fff7ec; --sea: #1d8a8a;
+  position: fixed; inset: 0; pointer-events: none; color: var(--ink);
+  font: 600 15px/1.3 ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+.top { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; }
+.side { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; background: var(--paper); }
+.pip { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--team); }
+.pip.on { background: var(--team); }
+.tide { position: relative; width: 74px; height: 74px; overflow: hidden; border: 4px solid var(--paper); border-radius: 50%; background: #f7dfd3; display: grid; place-items: center; }
+.tide i { position: absolute; inset: auto 0 0; height: 0; background: #49bcbc; transition: height .3s linear; }
+.tide b { position: relative; font-size: 24px; font-variant-numeric: tabular-nums; }
+.tide-label { position: absolute; top: 98px; left: 50%; transform: translateX(-50%); padding: 3px 12px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 13px; white-space: nowrap; }
+.skills { position: absolute; left: 22px; bottom: 22px; display: flex; gap: 10px; }
+.skill { position: relative; overflow: hidden; min-width: 104px; padding: 10px 14px; border-radius: 16px; background: var(--paper); }
+.skill i { position: absolute; inset: 0 auto 0 0; background: rgb(38 50 61 / .22); }
+.skill.fill i { background: #ffd45c; }
+.skill span, .skill kbd { position: relative; display: block; }
+.skill kbd { font: inherit; font-size: 12px; opacity: .7; }
+.big { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--paper); font-size: clamp(38px, 7vw, 84px); font-weight: 900; line-height: 1; text-shadow: 0 4px 0 var(--ink); }
+.big small { display: block; margin-top: 14px; font-size: 18px; text-shadow: 0 2px 0 var(--ink); }
+.arrow { position: absolute; width: 44px; height: 44px; margin: -22px; display: grid; place-items: center; border-radius: 50%; background: #ffd45c; font-size: 22px; }
+[hidden] { display: none !important; }
